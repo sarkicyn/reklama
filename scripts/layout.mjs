@@ -37,7 +37,7 @@ export function layout(route, title, description, body) {
 <meta property="og:title" content="${escape(fullTitle)}"><meta property="og:description" content="${escape(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
 <meta name="theme-color" content="#10231d"><meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=5a37344f169f">
 <script type="module" src="/assets/site.mjs"></script>
 </head>
 <body>
