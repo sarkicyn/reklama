@@ -27,15 +27,24 @@ class GridStart(HTMLParser):
         self.source = source
         self.positions = [0]
         self.grid_offset = None
+        self.sections = []
         for line in source.splitlines(keepends=True):
             self.positions.append(self.positions[-1] + len(line))
 
     def handle_starttag(self, tag, attrs):
-        if tag == 'div' and 'case-grid' in dict(attrs).get('class', '').split():
+        attributes = dict(attrs)
+        if tag == 'section':
+            self.sections.append(attributes.get('id'))
+        if (tag == 'div' and 'case-grid' in attributes.get('class', '').split()
+                and 'projects' in self.sections):
             if self.grid_offset is not None:
-                raise ValueError('More than one case grid; inspect before publishing.')
+                raise ValueError('More than one case grid inside #projects; inspect before publishing.')
             line, column = self.getpos()
             self.grid_offset = self.positions[line - 1] + column + len(self.get_starttag_text())
+
+    def handle_endtag(self, tag):
+        if tag == 'section' and self.sections:
+            self.sections.pop()
 
 
 def write_atomic(path, data):
@@ -89,7 +98,7 @@ def main():
         grid = GridStart(source)
         grid.feed(source)
         if grid.grid_offset is None:
-            raise SystemExit('The live case grid was not found; no files were written.')
+            raise SystemExit('The live case grid inside #projects was not found; no files were written.')
         updated_index = source[:grid.grid_offset] + '\n' + card + source[grid.grid_offset:]
     detail, count = re.subn(r'(<main\b[^>]*>)[\s\S]*?(</main>)', lambda m: m[1]+payload['body.html'].decode('utf-8')+m[2], source)
     if count != 1:
