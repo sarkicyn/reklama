@@ -48,7 +48,7 @@ test('кейсы доступны из меню и у каждого есть о
   const homepage = readFileSync(path.join(output,'index.html'),'utf8');
   const index = readFileSync(path.join(output,'cases/index.html'),'utf8');
   assert.match(homepage,/<a href="\/cases\/">Кейсы<\/a>/);
-  assert.equal(cases.length, 6);
+  assert.equal(cases.length, 7);
   for (const { slug, images } of cases) {
     assert.ok(index.includes('href="/cases/' + slug + '/"'), slug);
     const page = readFileSync(path.join(output,'cases',slug,'index.html'),'utf8');
